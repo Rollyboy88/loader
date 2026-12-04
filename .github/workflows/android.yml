@@ -1,0 +1,38 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-34 build-tools;34.0.0 ndk;25.2.9519653
+          log-accepted-android-sdk-licenses: false
+      - name: Build Debug APK with NDK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Package and verify APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/SHIPER-Loader.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/SHIPER-Loader.apk
+          unzip -l dist/SHIPER-Loader.apk | grep 'lib/arm64-v8a/libSHIPER.so'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SHIPER-Loader-APK
+          path: dist/SHIPER-Loader.apk
+          if-no-files-found: error
