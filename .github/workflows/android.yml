@@ -28,11 +28,11 @@ jobs:
       - name: Package and verify APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/ZTRAX-Loader.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/ZTRAX-Loader.apk
-          unzip -l dist/ZTRAX-Loader.apk | grep 'lib/arm64-v8a/libPRIVATE_SRC_FILES.so'
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Codexmaster-Loader.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/Codexmaster-Loader.apk
+          unzip -l dist/Codexmaster-Loader.apk | grep 'lib/arm64-v8a/libPRIVATE_SRC_FILES.so'
       - uses: actions/upload-artifact@v4
         with:
-          name: ZTRAX-Loader-APK
-          path: dist/ZTRAX-Loader.apk
+          name: Codexmaster-Loader-APK
+          path: dist/Codexmaster-Loader.apk
           if-no-files-found: error

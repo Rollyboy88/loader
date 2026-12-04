@@ -32,7 +32,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-black"
                     android:letterSpacing="0.06"
-                    android:text="ZTRAX"
+                    android:text="Codexmaster"
                     android:textColor="#FFFFFF"
                     android:textSize="32sp"
                     android:textStyle="bold" />
@@ -54,7 +54,7 @@
                     android:layout_marginTop="28dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ztrax_logo"
-                    android:contentDescription="ZTRAX Emblem" />
+                    android:contentDescription="Codexmaster Emblem" />
 
             </LinearLayout>
 
@@ -184,7 +184,7 @@
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="36dp"
                 android:gravity="center"
-                android:text="Copyright © 2026 - PRIVATE_SRC_FILES\n™"
+                android:text="Copyright © 2026 - Codexmaster\n™"
                 android:textColor="#444444"
                 android:textSize="11sp" />
 

@@ -59,7 +59,7 @@ Java_com_bgmi_utils_Downtwo_Link(JNIEnv *env, jclass clazz) {
 extern "C"
 JNIEXPORT jstring JNICALL
 Java_com_bgmi_BoxApplication_getSdkKey(JNIEnv *env, jclass clazz) {
-    return env->NewStringUTF(oxorany("PRIVATE_SRC_FILES_OWNER"));//sdk key Don't Change
+    return env->NewStringUTF(oxorany("CODEXMASTER_OWNER"));//sdk key Don't Change
 }
 
 

@@ -88,7 +88,7 @@ static {
     }
 
     private void checkAppName(Context context) {
-        String expectedAppName = "ZTRAX";
+        String expectedAppName = "Codexmaster";
         try {
             ApplicationInfo appInfo = context.getPackageManager().getApplicationInfo(context.getPackageName(), 0);
             String appName = context.getPackageManager().getApplicationLabel(appInfo).toString();
