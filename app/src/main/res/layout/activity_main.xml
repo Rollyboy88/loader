@@ -127,7 +127,7 @@
                             android:layout_marginTop="3dp"
                             android:singleLine="true"
                             android:maxLines="1"
-                            android:text="v4.6.0"
+                            android:text="v4.7.0"
                             android:textColor="#77777D"
                             android:textSize="11sp" />
 
