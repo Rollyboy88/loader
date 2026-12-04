@@ -28,11 +28,11 @@ jobs:
       - name: Package and verify APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/SHIPER-Loader.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/SHIPER-Loader.apk
-          unzip -l dist/SHIPER-Loader.apk | grep 'lib/arm64-v8a/libSHIPER.so'
+          cp app/build/outputs/apk/debug/app-debug.apk dist/ZTRAX-Loader.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/ZTRAX-Loader.apk
+          unzip -l dist/ZTRAX-Loader.apk | grep 'lib/arm64-v8a/libPRIVATE_SRC_FILES.so'
       - uses: actions/upload-artifact@v4
         with:
-          name: SHIPER-Loader-APK
-          path: dist/SHIPER-Loader.apk
+          name: ZTRAX-Loader-APK
+          path: dist/ZTRAX-Loader.apk
           if-no-files-found: error
