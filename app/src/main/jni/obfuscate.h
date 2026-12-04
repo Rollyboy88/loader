@@ -1,14 +1,48 @@
+/* --------------------------------- ABOUT -------------------------------------
+
+Original Author: Adam Yaxley
+Website: https://github.com/adamyaxley
+License: See end of file
+
+Obfuscate
+Guaranteed compile-time string literal obfuscation library for C++14
+
+Usage:
+Pass string literals into the AY_OBFUSCATE macro to obfuscate them at compile
+time. AY_OBFUSCATE returns a reference to an ay::OBFUSCATE_data object with the
+following traits:
+	- Guaranteed obfuscation of string
+	The passed string is encrypted with a simple XOR cipher at compile-time to
+	prevent it being viewable in the binary image
+	- Global lifetime
+	The actual instantiation of the ay::OBFUSCATE_data takes place inside a
+	lambda as a function level static
+	- Implicitly convertable to a char*
+	This means that you can pass it directly into functions that would normally
+	take a char* or a const char*
+
+Example:
+const char* OBFUSCATE_string = AY_OBFUSCATE("Hello World");
+std::cout << OBFUSCATE_string << std::endl;
+
+----------------------------------------------------------------------------- */
+
 #include <cstddef>
 #include <string>
 namespace ay
 {
+	// Obfuscates a string at compile time
 	template <std::size_t N, char KEY>
 	class obfuscator
 	{
-	public:	
+	public:
+		// Obfuscates the string 'data' on construction
 		constexpr obfuscator(const char* data)
 		{
-			static_assert(KEY != '\0', "KEY must not be the null character.");		
+			static_assert(KEY != '\0', "KEY must not be the null character.");
+
+			// On construction each of the characters in the string is
+			// OBFUSCATE with an XOR cipher based on KEY
 			for (std::size_t i = 0; i < N; i++)
 			{
 				m_data[i] = data[i] ^ KEY;
@@ -35,6 +69,7 @@ namespace ay
 		char m_data[N]{};
 	};
 
+	// Handles decryption and re-encryption of an encrypted string at runtime
 	template <std::size_t N, char KEY>
 	class OBFUSCATE_data
 	{
@@ -56,6 +91,8 @@ namespace ay
 			}
 		}
 
+		// Returns a pointer to the plain text string, decrypting it if
+		// necessary
 		operator char*()
 		{
 			decrypt();

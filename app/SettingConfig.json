@@ -1,0 +1,20 @@
+{
+  "line": true,
+  "health": true,
+  "name": true,
+  "box": true,
+  "distance": true,
+  "skeleton": true,
+  "vehicles": true,
+  "items": true,
+  "grenade": true,
+  "legitTrack": true,
+  "aimbot": false,
+  "timeLimit": false,
+  "ipadView": false,
+  "ignoreBot": false,
+  "ignoreKnocked": false,
+  "120Fps": false,
+  "aimDistance": 120,
+  "aimHit": 33
+}

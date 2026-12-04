@@ -1,41 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Core Backgrounds -->
-    <color name="dark_bg">#010409</color>
-    <color name="card_bg">#0D1117</color>
-    <color name="card_border">#30363D</color>
-    
-    <!-- Legacy & Primary -->
-    <color name="primary">#0057FF</color>
-    <color name="primary_dark">#000000</color>
-    <color name="accent">#0057FF</color>
-    <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-    
-    <!-- Premium UI Colors (Exact from Screenshot) -->
-    <color name="accent_blue">#00D1FF</color>
-    <color name="accent_purple">#732DC4</color>
-    <color name="accent_pink">#FF007A</color>
-    <color name="green_live">#00FF85</color>
-    <color name="background">#010409</color>
-    
-    <!-- Gradients -->
-    <color name="gradient_start">#0057FF</color>
-    <color name="gradient_end">#FF007A</color>
-    
-    <!-- Text & Dividers -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#8B949E</color>
-    <color name="text_hint">#484F58</color>
-    <color name="divider">#21262D</color>
-    
-    <!-- Misc -->
-    <color name="gold">#C9A84C</color>
-    <color name="blue">#0057FF</color>
-    <color name="secondary_text">#8B949E</color>
+
+    <!-- ====== Base Colors ====== -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
     <color name="transparent">#00000000</color>
-    <color name="glass_highlight">#33FFFFFF</color>
-    <color name="glass_surface">#1AFFFFFF</color>
-    <color name="glass_border">#26FFFFFF</color>
-    <color name="blue2">#00D1FF</color>
+
+    <!-- ====== Primary / Accent ====== -->
+    <color name="primary">#3F3F3F</color>
+    <color name="primary_dark">#ffffff</color>
+    <color name="primary_light">#3F3F3F</color>
+    <color name="accent">#111111</color>
+    <color name="colorPrimary">#f76103</color>
+    <color name="colorPrimaryDark">#ffffff</color>
+    <color name="colorAccent">#f76103</color>
+
+    <!-- ====== Text Colors ====== -->
+    <color name="primary_text">#212121</color>
+    <color name="secondary_text">#757575</color>
+    <color name="primaryText">#000000</color>
+    <color name="hintText">#888888</color>
+
+    <!-- ====== Button Colors ====== -->
+    <color name="buttonPrimary">#FF5722</color>
+    <color name="button">#FF5722</color>
+
+    <!-- ====== Status Colors ====== -->
+    <color name="blaster_red">#ffe94d35</color>
+    <color name="blazered">#F53138</color>
+    <color name="blue">#3A6FBD</color>
+    <color name="blue2">#29ACE2</color>
+
+    <!-- ====== Material Colors ====== -->
+    <color name="teal_700">#00897B</color>
+
+    <!-- ====== Shades ====== -->
+    <color name="whitegelap">#9C9999</color>
+    <color name="black2">#1A1A1A</color>
+    <color name="background">#0D0D0D</color>
+    <color name="viral_switch_thumb">#ff708899</color>
+    <color name="viral_switch_track">#4dffffff</color>
+
+    <!-- ====== Violet Dusk Theme (for liquid glass UI) ====== -->
+    <color name="violet_dusk_cream">#F8F4E9</color>
+    <color name="violet_dusk_secondary">#C8B8B0</color>
+    <color name="violet_dusk_dark">#1A0E0E</color>
+
+    <!-- ====== Additional UI Colors ====== -->
+    <color name="panel_bg">#F21A0808</color>
+    <color name="panel_border">#26FFFFFF</color>
+    <color name="status_dot_offline">#FF4444</color>
+    <color name="status_dot_online">#44FF44</color>
+    <color name="expiry_warning">#FFFF4444</color>
+    <color name="expiry_safe">#FF8A8A8A</color>
+
 </resources>

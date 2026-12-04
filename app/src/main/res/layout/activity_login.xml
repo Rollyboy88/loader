@@ -1,27 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_premium_navy" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="22dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="34dp" android:text="Codexmaster" android:textColor="#FFFFFF" android:textSize="36sp" android:fontFamily="sans-serif-black" android:letterSpacing="0.08" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOADER" android:textColor="#7D8CFF" android:textSize="16sp" android:letterSpacing="0.35" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="WELCOME BACK" android:textColor="#FFFFFF" android:textSize="27sp" android:fontFamily="sans-serif-black" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Unlock your secure game session" android:textColor="#8AA2C7" android:textSize="14sp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:orientation="vertical" android:background="@drawable/bg_key_active" android:padding="22dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="LOGIN KEY" android:textColor="#FFFFFF" android:textSize="16sp" android:fontFamily="sans-serif-bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● READY" android:textColor="#00FF85" android:textSize="12sp" android:fontFamily="sans-serif-bold" />
-            </LinearLayout>
-            <EditText android:id="@+id/textUsername" android:layout_width="match_parent" android:layout_height="76dp" android:layout_marginTop="14dp" android:background="@drawable/bg_nexora_input" android:hint="Paste or enter your access key" android:inputType="textPassword" android:paddingStart="18dp" android:paddingEnd="62dp" android:textColor="#FFFFFF" android:textColorHint="#7F96B9" android:textSize="16sp" android:singleLine="true" />
-            <ImageButton android:id="@+id/btnPaste" android:layout_width="52dp" android:layout_height="64dp" android:layout_gravity="end" android:layout_marginTop="-70dp" android:background="@android:color/transparent" android:contentDescription="Paste key" android:src="@drawable/ic_paste" android:tint="#00D1FF" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="KEY ACTIVE  •  SECURE ACCESS" android:textColor="#9CC7FF" android:textSize="12sp" />
-                <Button android:id="@+id/ShowWebView" android:layout_width="112dp" android:layout_height="42dp" android:background="@drawable/bg_nexora_icon" android:text="RESET KEY" android:textColor="#FFFFFF" android:textSize="11sp" android:fontFamily="sans-serif-bold" />
-            </LinearLayout>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff000000">
+
+    <!-- Logo (hidden, but kept for compatibility) -->
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Login Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardLogin"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        app:cardBackgroundColor="#f5000000"
+        app:cardElevation="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.6"
+        app:strokeColor="#6b8290a0"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:id="@+id/loginCardContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="20dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
+
+            <!-- Handle -->
+            <View
+                android:layout_width="32dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="18dp"
+                android:background="#668290a0" />
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="18dp"
+                android:text="Authenticate"
+                android:textColor="@color/violet_dusk_cream"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
+
+            <!-- Input Field -->
+            <EditText
+                android:id="@+id/et1"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="Enter Your (Key Here)"
+                android:inputType="textPassword"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:singleLine="true"
+                android:textColor="#ffffffff"
+                android:textColorHint="#80ffffff"
+                android:textSize="13sp" />
+
+            <!-- Sign In Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSignIn"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_btn_premium"
+                android:fontFamily="sans-serif"
+                android:stateListAnimator="@null"
+                android:text="Continue"
+                android:textAllCaps="false"
+                android:textColor="#ffffffff"
+                android:textSize="15sp" />
+
+            <!-- Incognito Switch (hidden) -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchIncognito"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:visibility="gone" />
+
+            <!-- Progress Bar -->
+            <ProgressBar
+                android:id="@+id/pbLogin"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="120dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:indeterminate="true"
+                android:indeterminateTint="#33ffffff"
+                android:visibility="invisible" />
+
+            <!-- Footer Text -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="• SECURE END-TO-END SESSION •"
+                android:textAllCaps="true"
+                android:textColor="#4df8f4e9"
+                android:textSize="9sp"
+                android:letterSpacing="0.16" />
         </LinearLayout>
-        <Button android:id="@+id/btnSignIn" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="18dp" android:background="@drawable/bg_nexora_primary_button" android:text="ACTIVATE KEY" android:textColor="#FFFFFF" android:textSize="16sp" android:fontFamily="sans-serif-bold" />
-        <TextView android:id="@+id/VERSION_NAME" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" android:text="Protected Login" />
-        <View android:id="@+id/vis_pwd" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
-        <TextView android:id="@+id/webViewLayout" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
-        <View android:id="@+id/close_button" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
-        <View android:id="@+id/btnEdit" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
-    </LinearLayout>
-</ScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

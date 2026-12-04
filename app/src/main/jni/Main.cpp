@@ -1,201 +1,198 @@
 #include <jni.h>
 #include <string>
-#include <obfuscate.h>
-#include "ESP/ESP.h"
-#include "ESP/Hacks.h"
+#include <android/log.h>
+#include "rLogin/Login.h"
 
-#define LOG_TAG "CleanLogs"
+#define LOG_TAG "plugin_manager"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
-#include <sys/stat.h>
+#ifndef oxorany
+#define oxorany(x) x
+#endif
 
-ESP espOverlay;
-int type=1,utype=2;
+// ---------- Implementation of native_Check ----------
+extern "C" JNIEXPORT jstring JNICALL
+native_Check(JNIEnv *env, jobject thiz, jobject context, jstring userKey) {
+    LOGI("native_Check called");
+    const char *key = env->GetStringUTFChars(userKey, 0);
+    std::string hwid = key;
+    hwid += GetAndroidID(env, context);
+    hwid += GetDeviceModel(env);
+    hwid += GetDeviceBrand(env);
+    std::string UUID = GetDeviceUniqueIdentifier(env, hwid.c_str());
 
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_Overlay_DrawOn(JNIEnv *env, jclass , jobject espView, jobject canvas) {
-    espOverlay = ESP(env, espView, canvas);
-    if (espOverlay.isValid()){
-        DrawESP(espOverlay, espOverlay.getWidth(), espOverlay.getHeight());
+    std::string errMsg;
+    CURL *curl = curl_easy_init();
+    struct MemoryStruct chunk{};
+    chunk.memory = (char*)malloc(1);
+    chunk.size = 0;
+
+    if (curl) {
+        const char *url = "https://raj.lvgames.shop/connect";
+        curl_easy_setopt(curl, CURLOPT_URL, url);
+        curl_easy_setopt(curl, CURLOPT_POST, 1);
+        curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1);
+        curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0);
+        curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0);
+        curl_easy_setopt(curl, CURLOPT_USERAGENT, "AbsoluteX/2.0");
+
+        struct curl_slist *headers = NULL;
+        headers = curl_slist_append(headers, "Accept: application/json");
+        headers = curl_slist_append(headers, "Content-Type: application/x-www-form-urlencoded");
+        headers = curl_slist_append(headers, "Charset: UTF-8");
+        curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
+
+        char data[1024];
+        sprintf(data, "game=PUBG&user_key=%s&serial=%s", key, UUID.c_str());
+        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, data);
+
+        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteMemoryCallback);
+        curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void*)&chunk);
+
+        CURLcode res = curl_easy_perform(curl);
+        if (res == CURLE_OK) {
+            try {
+                json result = json::parse(chunk.memory);
+                if (result["status"] == true) {
+                    expiredDate = result["data"]["EXP"].get<std::string>();
+                    std::string token = result["data"]["token"].get<std::string>();
+                    time_t rng = result["data"]["rng"].get<time_t>();
+                    if (rng + 30 > time(0)) {
+                        std::string auth = "PUBG-";
+                        auth += key;
+                        auth += "-";
+                        auth += UUID;
+                        auth += "-Vm8Lk7Uj2JmsjCPVPVjrLa7zgfx3uz9E";
+                        std::string outputAuth = CalcMD5(auth);
+                        g_Token = token;
+                        g_Auth = outputAuth;
+                        xConnected = (g_Token == g_Auth);
+                        xServerConnection = true;
+                        memek = true;
+                    }
+                } else {
+                    errMsg = result["reason"].get<std::string>();
+                }
+            } catch (json::exception &e) {
+                errMsg = e.what();
+            }
+        } else {
+            errMsg = curl_easy_strerror(res);
+        }
+        curl_easy_cleanup(curl);
+        free(chunk.memory);
     }
-}
 
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_Overlay_Close(JNIEnv *,  jobject ) {
-    Close();
-    options.openState = -1;
-    options.aimBullet = -1;
-    options.aimT = -1;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_SettingValue(JNIEnv *, jobject, jint code, jboolean jboolean1) {
-    switch (code) {
-        case 1:  isPlayerBox = jboolean1; break;
-        case 2:  isPlayerLine = jboolean1; break;
-        case 3:  isPlayerDistance = jboolean1; break;
-        case 4:  isPlayerHealth = jboolean1; break;
-        case 5:  isPlayerName = jboolean1; break;
-        case 6:  isPlayerHead = jboolean1; break;
-        case 7:  is360Alert = jboolean1; break;
-        case 8:  isSkeleton = jboolean1; break;
-        case 9:  isGrenadeWarning = jboolean1; break;
-        case 10: isPlayerWeapon = jboolean1; break;
-        case 11: isLootItems = jboolean1; break;
-        case 12: isPlayerUID = jboolean1; break;
-        case 13: isPlayerNation = jboolean1; break;
-        case 14: isPlayerTeamID = jboolean1; break;
-        case 15: isVehicles = jboolean1; break;
-        case 16: options.ignoreAi = jboolean1; break;
-        case 17: isItems = jboolean1; break;
-        case 18: isFightMode = jboolean1; break;
-    }
-}
-
-//Aim menu
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_ToggleAim_ToggleAim(JNIEnv *, jobject thiz, jboolean value) {
-    if (value) {
-        options.openState = 0;
+    env->ReleaseStringUTFChars(userKey, key);
+    if (xConnected) {
+        return env->NewStringUTF("OK");
     } else {
-        options.openState = -1;
+        return env->NewStringUTF(errMsg.c_str());
     }
 }
 
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_ToggleBullet_ToggleBullet(JNIEnv *, jobject thiz, jboolean value) {
-    if (value) {
-        options.aimBullet = 0;
-    } else {
-        options.aimBullet = -1;
+// ---------- native_GetLastExpiry ----------
+extern "C" JNIEXPORT jstring JNICALL
+native_GetLastExpiry(JNIEnv *env, jobject thiz) {
+    LOGI("native_GetLastExpiry called, expiry=%s", expiredDate.c_str());
+    return env->NewStringUTF(expiredDate.c_str());
+}
+
+// ---------- ziplink ----------
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_pubg_activity_LoginActivity_ziplink(JNIEnv *env, jobject thiz) {
+    return env->NewStringUTF(oxorany("https://github.com/sufi8892/sufi/releases/download/Sufi/reisock.zip"));
+}
+
+// ---------- BoxApp ----------
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_pubg_ViralCheatApp_BoxApp(JNIEnv *env, jobject thiz) {
+    return env->NewStringUTF(oxorany("2160H-OWNERBGMICHEAT"));
+}
+
+// ---------- Registration Functions ----------
+int Register1(JNIEnv *env) {
+    const char *className = "com/pubg/activity/LoginActivity";
+    jclass clazz = env->FindClass(className);
+    if (clazz == NULL) {
+        LOGE("Register1: FindClass failed for %s", className);
+        if (env->ExceptionCheck()) {
+            env->ExceptionDescribe();
+            env->ExceptionClear();
+        }
+        return -1;
     }
-}
+    JNINativeMethod methods[1];
+    methods[0].name = "native_Check";
+    methods[0].signature = "(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;";
+    methods[0].fnPtr = (void *) native_Check;
 
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_ToggleSimulation_ToggleSimulation(JNIEnv *, jobject thiz, jboolean value) {
-    if (value)
-        options.aimT = 0;
-    else
-        options.aimT = -1;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_Range(JNIEnv *, jobject, jint range) {
-    options.aimingRange = 1 + range;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_distances(JNIEnv *, jobject, jint distances) {
-    options.aimingDist = distances;
-}
-
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_WideView(JNIEnv *env, jobject thiz, jint wideview) {
-    otherFeature.WideView = wideview;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_Target(JNIEnv *, jobject, jint target) {
-    options.aimbotmode = target;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_AimWhen(JNIEnv *, jobject, jint state) {
-    options.aimingState = state;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_AimBy(JNIEnv *, jobject, jint aimby) {
-    options.priority = aimby;
-}
-
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_recoil(JNIEnv *env, jobject thiz, jint recoil) {
-    options.recCompe = recoil;
-}
-
-/* ================================
-   RECOIL / SPEED (MISSING PARTS ADDED)
-================================ */
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_recoil1(JNIEnv *, jobject, jint recoil1) {
-    options.recCompe1 = recoil1;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_recoil3(JNIEnv *, jobject, jint recoil2) {
-    options.recCompe2 = recoil2;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_Bulletspeed(JNIEnv *, jobject, jint speed) {
-    options.aimingSpeed = speed;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_AimingSpeed(JNIEnv *, jobject, jint speed1) {
-    options.touchSpeed = speed1;
-}
-
-// Memory Hacks 
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_SettingMemory(JNIEnv *env, jobject thiz, jint setting_code, jboolean value) {
-    switch ((int) setting_code) {
-    //    case 1: otherFeature.LessRecoil = value; break;
-        case 2: otherFeature.SmallCrosshair = value; break;
-        case 3: otherFeature.Aimbot = value; break;
-        case 4: otherFeature.WideView = value; break;
+    if (env->RegisterNatives(clazz, methods, 1) != 0) {
+        LOGE("Register1: RegisterNatives failed for native_Check");
+        if (env->ExceptionCheck()) {
+            env->ExceptionDescribe();
+            env->ExceptionClear();
+        }
+        return -1;
     }
+    LOGI("Register1: native_Check registered successfully");
+    return 0;
 }
 
-// Memory Hacks End
-extern "C"
-JNIEXPORT void JNICALL
-Java_com_pubgm_floating_FloatLogo_SettingAim(JNIEnv *env, jobject thiz, jint setting_code, jboolean value) {
-    switch ((int) setting_code) {
-        case 1: 
-            options.openState = value ? 0 : -1; 
-            break; // Aimbot
-        case 2: 
-            options.aimBullet = value ? 0 : -1; 
-            break; // Bullet Track
-        case 3: options.pour = value; break;
-        case 4: options.ignoreBot = value; break;
-        case 5: options.InputInversion = value; break;
-        case 6: options.tracingStatus = value; break;
-        case 10: // Aimbot activation
-            options.openState = value ? 0 : -1;
-            break;
-        case 20: // Bullet track activation
-            options.aimBullet = value ? 0 : -1;
-            break;
+int Register2(JNIEnv *env) {
+    const char *className = "com/pubg/activity/LoginActivity";
+    jclass clazz = env->FindClass(className);
+    if (clazz == NULL) {
+        LOGE("Register2: FindClass failed for %s", className);
+        if (env->ExceptionCheck()) {
+            env->ExceptionDescribe();
+            env->ExceptionClear();
+        }
+        return -1;
     }
+    JNINativeMethod methods[1];
+    methods[0].name = "native_GetLastExpiry";
+    methods[0].signature = "()Ljava/lang/String;";
+    methods[0].fnPtr = (void *) native_GetLastExpiry;
+
+    if (env->RegisterNatives(clazz, methods, 1) != 0) {
+        LOGE("Register2: RegisterNatives failed for native_GetLastExpiry");
+        if (env->ExceptionCheck()) {
+            env->ExceptionDescribe();
+            env->ExceptionClear();
+        }
+        return -1;
+    }
+    LOGI("Register2: native_GetLastExpiry registered successfully");
+    return 0;
 }
 
-extern "C" JNIEXPORT jboolean JNICALL
-Java_com_pubgm_floating_Overlay_getReady(JNIEnv *, jobject thiz) {
-    int sockCheck=1;
-    if (!Create()) {
-        perror("Creation failed");
-        return false;
+// ---------- JNI_OnLoad (with registration) ----------
+JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
+    LOGI("JNI_OnLoad called");
+    JNIEnv *env;
+    if (vm->GetEnv((void **) &env, JNI_VERSION_1_6) != JNI_OK) {
+        LOGE("JNI_OnLoad: GetEnv failed");
+        return -1;
     }
-    setsockopt(sock,SOL_SOCKET,SO_REUSEADDR,&sockCheck, sizeof(int));
-    if (!Bind()) {
-        perror("Bind failed");
-        return false;
+
+    // Clear pending exceptions
+    if (env->ExceptionCheck()) {
+        LOGE("JNI_OnLoad: Pending exception cleared");
+        env->ExceptionDescribe();
+        env->ExceptionClear();
     }
-    if (!Listen()) {
-        perror("Listen failed");
-        return false;
+
+    if (Register1(env) != 0) {
+        LOGE("JNI_OnLoad: Register1 failed");
+        return -1;
     }
-    if (Accept()) {
-        return true;
+    if (Register2(env) != 0) {
+        LOGE("JNI_OnLoad: Register2 failed");
+        return -1;
     }
-    return false;
+
+    LOGI("JNI_OnLoad: Success");
+    return JNI_VERSION_1_6;
 }

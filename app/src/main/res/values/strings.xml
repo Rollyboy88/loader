@@ -1,79 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- App -->
-    <string name="app_name">Codexmaster</string>
-    <string name="enter_key_hint">Enter License Key</string>
-    <string name="sign_in">ACTIVATE</string>
-    <string name="version_name">v1.0.0</string>
-
-    <!-- Game actions (used by adapter) -->
-    <string name="play_game">LAUNCH</string>
-    <string name="stop_game">STOP</string>
-    <string name="install_game">INSTALL</string>
-
-    <!-- Login errors -->
-    <string name="userorgamenotregis">User or game not registered. Please contact support.</string>
-    <string name="expiredkey">Your license key has expired. Please renew.</string>
-    <string name="maxdevice">Maximum device limit reached for this key.</string>
-    <string name="BadParameter">Invalid request parameters.</string>
-    <string name="MAINTENANCE">Cheat is currently under maintenance.</string>
-    <string name="INVALIDPARAMETER">Invalid parameter provided.</string>
-    <string name="userblock">This account has been blocked.</string>
-
-    <!-- ══════════════════════════════════════════════════
-         REQUIRED BY LAYOUTS/AAR — DO NOT REMOVE
-    ══════════════════════════════════════════════════════ -->
-
-    <!-- Used by activity_crash.xml -->
-    <string name="copy">Copy</string>
-
-    <!-- Used by apk_update_version.xml -->
-    <string name="update_available">Update Available</string>
-
-    <!-- Used by bottom_sheet_dialog_layout.xml -->
-    <string name="title_hint">Enter title...</string>
-    <string name="msg_hint">Enter message...</string>
-
-    <!-- Extra common strings (preventive) -->
-    <string name="ok">OK</string>
-    <string name="cancel">Cancel</string>
-    <string name="close">Close</string>
-    <string name="retry">Retry</string>
-    <string name="loading">Loading...</string>
-    <string name="please_wait">Please wait...</string>
-    <string name="error">Error</string>
-    <string name="success">Success</string>
-    <string name="warning">Warning</string>
-    <string name="confirm">Confirm</string>
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-    <string name="back">Back</string>
-    <string name="next">Next</string>
-    <string name="done">Done</string>
-    <string name="settings">Settings</string>
-    <string name="profile">Profile</string>
-    <string name="logout">Logout</string>
-    <string name="version">Version</string>
-    <string name="update">Update</string>
-    <string name="download">Download</string>
-    <string name="install">Install</string>
-    <string name="uninstall">Uninstall</string>
-    <string name="launch">Launch</string>
-    <string name="stop">Stop</string>
-    <string name="search">Search</string>
+    <!-- App Name -->
+    <string name="app_name">Pro hex LOADER</string>
+    
+    <!-- Loading / Progress -->
+    <string name="checking_data">Please wait!</string>
+    <string name="waiting_don_t_close_application">Downloading update....</string>
+    
+    <!-- Home Activity -->
+    <string name="install">INSTALL FILES</string>
+    <string name="launch">LAUNCH GAME</string>
+    <string name="login_required">LOGIN REQUIRED</string>
+    <string name="system_checking">Checking</string>
+    <string name="license_information">LICENSE INFORMATION</string>
+    <string name="status">Status</string>
+    <string name="expiry_date">Expiry date</string>
+    <string name="time_remaining">Time remaining</string>
+    <string name="login_required_status">Login Required</string>
+    <string name="trx_premium">TRX PREMIUM</string>
+    <string name="control_panel">CONTROL PANEL</string>
+    <string name="facebook_login_repair">Facebook login repair</string>
+    <string name="fix">FIX</string>
+    
+    <!-- Floating Menu -->
+    <string name="trx_premium_menu">TRX PREMIUM</string>
+    <string name="player_tab">Player</string>
+    <string name="vehicle_tab">Vehicle</string>
+    <string name="memory_tab">Memory</string>
+    <string name="aim_tab">Aim + BT</string>
+    <string name="minimize">minimize</string>
+    
+    <!-- Visuals Tab -->
+    <string name="player_esp">Player ESP</string>
+    <string name="line_esp">Line</string>
+    <string name="skeleton_esp">Skeleton</string>
+    <string name="health_esp">Health</string>
+    <string name="name_esp">Name</string>
+    <string name="box_esp">Box</string>
+    <string name="distance_esp">Distance</string>
+    <string name="vehicle_esp">Vehicle ESP</string>
+    <string name="vehicles">Vehicles</string>
+    <string name="items_loot">Items / Loot</string>
+    <string name="grenade_warning">Grenade Warning</string>
+    
+    <!-- Combat Tab -->
+    <string name="combat_features">COMBAT FEATURES</string>
+    <string name="aim_assist">Aim assist &amp; bullet tracking</string>
+    <string name="bullet_track">Bullet Track (Silent)</string>
+    <string name="aimbot">Aimbot (AimTrack)</string>
+    <string name="bullet_hit">BULLET HIT</string>
+    <string name="unsafe">UNSAFE</string>
+    <string name="aim_range">AIM RANGE</string>
+    <string name="lock_on_distance">Lock-on distance</string>
+    <string name="ignore_bot">Ignore Bot</string>
+    <string name="ignore_knocked">Ignore Knocked</string>
+    <string name="sound_effects">Sound Effects</string>
+    
+    <!-- Stability Tab -->
+    <string name="stability_features">STABILITY FEATURES</string>
+    <string name="performance_tweaks">Performance &amp; display tweaks</string>
+    <string name="time_fixer">6H Time Fixer</string>
+    <string name="ipad_view">Ipad View (Wide)</string>
+    <string name="fps_120">120 FPS</string>
+    <string name="small_crosshair">Small Crosshair</string>
+    <string name="fast_fire">Fast Fire</string>
+    <string name="less_recoil">Less Recoil</string>
+    <string name="instant_hit">Instant Hit</string>
+    <string name="view_range">View Range</string>
+    
+    <!-- Login Activity -->
+    <string name="authenticate">Authenticate</string>
+    <string name="enter_key">Enter Your (Key Here)</string>
+    <string name="continue_login">Continue</string>
+    <string name="incognito_mode">Incognito Mode</string>
+    <string name="secure_mode">• SECURE END-TO-END SESSION •</string>
+    
+    <!-- Toast Messages -->
+    <string name="permission_required">Permission Required</string>
+    <string name="all_permissions_granted">All permissions granted! Starting TRX PREMIUM...</string>
+    <string name="app_updated">Library updated successfully</string>
+    <string name="update_failed">Update failed</string>
+    <string name="checking_update">Checking update...</string>
+    <string name="downloading_library">Downloading Library...</string>
+    <string name="library_up_to_date">Library up-to-date</string>
+    
+    <!-- Permission Messages -->
+    <string name="all_files_access">All Files Access Required</string>
+    <string name="install_unknown_apps">Install Unknown Apps Permission Required</string>
+    <string name="overlay_permission">Floating Overlay Permission Required</string>
+    <string name="vpn_permission">VPN Permission Required</string>
+    
+    <!-- Errors -->
+    <string name="error_occurred">An error occurred</string>
     <string name="no_internet">No internet connection</string>
-    <string name="something_went_wrong">Something went wrong</string>
-    <string name="try_again">Try again</string>
-    <string name="copied">Copied to clipboard</string>
-    <string name="paste">Paste</string>
-    <string name="share">Share</string>
-    <string name="delete">Delete</string>
-    <string name="clear">Clear</string>
-    <string name="reset">Reset</string>
-    <string name="save">Save</string>
+    <string name="server_error">Server error</string>
+    <string name="client_not_installed">Client not installed</string>
+    <string name="install_failed">Install failed</string>
+    
+    <!-- Dialog -->
+    <string name="launching_game">Launching Game</string>
+    <string name="processing">Processing</string>
+    <string name="please_wait">Please wait...</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <string name="apply">Apply</string>
-    <string name="enable">Enable</string>
-    <string name="disable">Disable</string>
-
+    
+    <!-- Confirmation Dialog -->
+    <string name="confirm_unsafe">Exceeding limit may Flag your id for 7 Day Ban.</string>
+    <string name="apply_setting">Apply <b>%s</b> = %d?</string>
 </resources>

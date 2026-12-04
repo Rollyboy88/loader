@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff000000">
+
+    <!-- Main ScrollView -->
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="34dp"
+            android:paddingBottom="20dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
+
+            <!-- Header Panel -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:background="@drawable/ui_old_panel"
+                android:paddingHorizontal="14dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/mylove" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TRX PREMIUM"
+                        android:textColor="#ffffffff"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CONTROL PANEL"
+                        android:textColor="#ff8797a3"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/dotStatus"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_dot_simple" />
+            </LinearLayout>
+
+            <!-- Subscription Card -->
+            <LinearLayout
+                android:id="@+id/cardSubscription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                android:background="@drawable/ui_old_panel"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvSubTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:background="@drawable/ui_old_header"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp"
+                    android:text="LICENSE INFORMATION"
+                    android:textColor="#ffffffff"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        style="@style/OldInfoRow">
+                        <TextView
+                            style="@style/OldInfoLabel"
+                            android:text="Status" />
+                        <TextView
+                            android:id="@+id/tvSubStatus"
+                            style="@style/OldInfoValue"
+                            android:text="Login Required" />
+                    </LinearLayout>
+
+                    <View style="@style/OldDivider" />
+
+                    <LinearLayout
+                        style="@style/OldInfoRow">
+                        <TextView
+                            style="@style/OldInfoLabel"
+                            android:text="Expiry date" />
+                        <TextView
+                            android:id="@+id/tvExpiryDate"
+                            style="@style/OldInfoValue"
+                            android:text="--" />
+                    </LinearLayout>
+
+                    <View style="@style/OldDivider" />
+
+                    <LinearLayout
+                        style="@style/OldInfoRow">
+                        <TextView
+                            style="@style/OldInfoLabel"
+                            android:text="Time remaining" />
+                        <TextView
+                            android:id="@+id/tvTimeRemaining"
+                            style="@style/OldInfoValue"
+                            android:text="--" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Facebook Fix Card -->
+            <LinearLayout
+                android:id="@+id/cardFbFix"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:background="@drawable/ui_old_panel"
+                android:paddingHorizontal="12dp">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_facebook_logo" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="Facebook login repair"
+                    android:textColor="#ffd8dde1"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnFbFix"
+                    android:layout_width="74dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/ui_old_button"
+                    android:stateListAnimator="@null"
+                    android:text="FIX"
+                    android:textColor="#ffffffff"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Status Row -->
+            <LinearLayout
+                android:id="@+id/rowStatus"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:background="@drawable/ui_old_inset"
+                android:paddingHorizontal="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SYSTEM: "
+                    android:textColor="#ff788895"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Checking"
+                    android:textColor="#ffffffff"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Progress Indicator -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="#ff708899"
+                app:trackColor="#ff28343c"
+                app:trackCornerRadius="0dp"
+                app:trackThickness="3dp" />
+
+            <!-- Install Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnInstall"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/ui_old_button_primary"
+                android:stateListAnimator="@null"
+                android:text="INSTALL FILES"
+                android:textColor="#ffffffff"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:id="@+id/layoutActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnLaunch"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@drawable/ui_old_button_primary"
+                    android:stateListAnimator="@null"
+                    android:text="LAUNCH GAME"
+                    android:textColor="#ffffffff"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnDelete"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:background="@null"
+                    android:text=""
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom Bar -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:background="@drawable/ui_old_bottom_bar"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ProgressBar
+            android:id="@+id/bottomProgress"
+            style="?android:progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#ff708899"
+            android:progressBackgroundTint="#ff28343c" />
+
+        <TextView
+            android:id="@+id/bottomText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="LOGIN REQUIRED"
+            android:textColor="#ffaab4bb"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

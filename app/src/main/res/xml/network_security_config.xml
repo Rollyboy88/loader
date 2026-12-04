@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
     <base-config
-        cleartextTrafficPermitted="true" />
+        cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates
+                src="system" />
+            <certificates
+                src="user" />
+        </trust-anchors>
+    </base-config>
+    <domain-config
+        cleartextTrafficPermitted="true">
+        <domain
+            includeSubdomains="true">api.ninjax.fun</domain>
+        <domain
+            includeSubdomains="true">github.com</domain>
+        <domain
+            includeSubdomains="true">raw.githubusercontent.com</domain>
+        <domain
+            includeSubdomains="true">objects.githubusercontent.com</domain>
+    </domain-config>
+    <domain-config>
+        <domain
+            includeSubdomains="true">trx-loader.kuropanels.in</domain>
+        <pin-set>
+            <pin
+                digest="SHA-256">7FBvVjq2UBD4B7CNqvOmCB0J3w0NtVQxOgVmPu3f9OE=</pin>
+        </pin-set>
+    </domain-config>
 </network-security-config>

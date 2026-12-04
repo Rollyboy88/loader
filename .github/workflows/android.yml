@@ -19,7 +19,7 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
         with:
-          packages: platform-tools platforms;android-34 build-tools;34.0.0 ndk;27.0.12077973
+          packages: platform-tools platforms;android-34 build-tools;34.0.0 ndk;25.2.9519653
           log-accepted-android-sdk-licenses: false
       - name: Build Debug APK with NDK
         run: |
@@ -28,12 +28,12 @@ jobs:
       - name: Package and verify APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/Codexmaster-Loader.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/Codexmaster-Loader.apk
-          unzip -l dist/Codexmaster-Loader.apk | grep 'lib/arm64-v8a/libNexoraLoader.so'
-          unzip -l dist/Codexmaster-Loader.apk | grep 'lib/arm64-v8a/libblackbox.so'
+          cp app/build/outputs/apk/debug/*.apk dist/Codex-Loader.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/Codex-Loader.apk
+          unzip -l dist/Codex-Loader.apk | grep 'lib/arm64-v8a/libplugin_manager.so'
+          unzip -l dist/Codex-Loader.apk | grep 'lib/arm64-v8a/libBlackBox.so'
       - uses: actions/upload-artifact@v4
         with:
-          name: Codexmaster-Loader-APK
-          path: dist/Codexmaster-Loader.apk
+          name: Codex-Loader-APK
+          path: dist/Codex-Loader.apk
           if-no-files-found: error

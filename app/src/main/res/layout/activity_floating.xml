@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/hxc_menuLayout"
+    android:layout_width="380dp"
+    android:layout_height="250dp"
+    android:orientation="vertical"
+    android:background="@drawable/viral_menu_frame">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="@drawable/viral_header"
+        android:paddingStart="15dp"
+        android:paddingEnd="9dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="TRX PREMIUM"
+            android:textColor="#ffff3038"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:shadowColor="#ccb0003a"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="7"
+            android:letterSpacing="0.04" />
+
+        <TextView
+            android:id="@+id/hxc_closeButton"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="×"
+            android:textColor="#ffffffff"
+            android:textSize="34sp" />
+    </LinearLayout>
+
+    <!-- Body -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- Sidebar -->
+        <LinearLayout
+            android:layout_width="116dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@drawable/viral_sidebar"
+            android:paddingTop="9dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <!-- Tab 1: Player -->
+            <LinearLayout
+                android:id="@+id/hxc_button1"
+                style="@style/ViralSideButton"
+                android:background="@drawable/hxc_tab_active">
+
+                <ImageView
+                    android:id="@+id/hxc_img_1"
+                    style="@style/ViralSideIcon"
+                    android:src="@drawable/viral_ic_player" />
+
+                <TextView
+                    style="@style/ViralSideText"
+                    android:text="Player" />
+            </LinearLayout>
+
+            <!-- Tab 4: Vehicle -->
+            <LinearLayout
+                android:id="@+id/hxc_button4"
+                style="@style/ViralSideButton"
+                android:background="@drawable/hxc_tab_inactive">
+
+                <ImageView
+                    android:id="@+id/hxc_img_4"
+                    style="@style/ViralSideIcon"
+                    android:src="@drawable/viral_ic_vehicle" />
+
+                <TextView
+                    style="@style/ViralSideText"
+                    android:text="Vehicle" />
+            </LinearLayout>
+
+            <!-- Tab 3: Memory -->
+            <LinearLayout
+                android:id="@+id/hxc_button3"
+                style="@style/ViralSideButton"
+                android:background="@drawable/hxc_tab_inactive">
+
+                <ImageView
+                    android:id="@+id/hxc_img_3"
+                    style="@style/ViralSideIcon"
+                    android:src="@drawable/viral_ic_memory" />
+
+                <TextView
+                    style="@style/ViralSideText"
+                    android:text="Memory" />
+            </LinearLayout>
+
+            <!-- Tab 2: Aim + BT -->
+            <LinearLayout
+                android:id="@+id/hxc_button2"
+                style="@style/ViralSideButton"
+                android:background="@drawable/hxc_tab_inactive">
+
+                <ImageView
+                    android:id="@+id/hxc_img_2"
+                    style="@style/ViralSideIcon"
+                    android:src="@drawable/viral_ic_aim" />
+
+                <TextView
+                    style="@style/ViralSideText"
+                    android:text="Aim + BT" />
+            </LinearLayout>
+
+            <!-- Logo Button (Minimize) -->
+            <ImageView
+                android:id="@+id/hxc_closehxcpng"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:clickable="true"
+                android:src="@drawable/mylove"
+                android:scaleType="fitCenter"
+                android:contentDescription="minimize" />
+        </LinearLayout>
+
+        <!-- Content Frame -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="#f8000000"
+            android:paddingTop="8dp"
+            android:paddingBottom="6dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="8dp">
+
+            <!-- Page 1: Player ESP -->
+            <ScrollView
+                android:id="@+id/hxc_layout1"
+                style="@style/ViralPage">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/ViralPageTitle"
+                        android:text="Player ESP" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isLine"
+                        style="@style/ViralSwitch"
+                        android:text="Line" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isSkeleton"
+                        style="@style/ViralSwitch"
+                        android:text="Skeleton" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isHealth"
+                        style="@style/ViralSwitch"
+                        android:text="Health" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isName"
+                        style="@style/ViralSwitch"
+                        android:text="Name" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isBox"
+                        style="@style/ViralSwitch"
+                        android:text="Box" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isDistance"
+                        style="@style/ViralSwitch"
+                        android:text="Distance" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Page 4: Vehicle ESP -->
+            <ScrollView
+                android:id="@+id/hxc_layout4"
+                style="@style/ViralPage"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/ViralPageTitle"
+                        android:text="Vehicle ESP" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isVehicles"
+                        style="@style/ViralSwitch"
+                        android:text="Vehicles" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isItems"
+                        style="@style/ViralSwitch"
+                        android:text="Items / Loot" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isGrenade"
+                        style="@style/ViralSwitch"
+                        android:text="Grenade Warning" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Page 3: Memory -->
+            <ScrollView
+                android:id="@+id/hxc_layout3"
+                style="@style/ViralPage"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/ViralPageTitle"
+                        android:text="Memory" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isTimeLimit"
+                        style="@style/ViralSwitch"
+                        android:text="6H Time Fixer" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isIpadView"
+                        style="@style/ViralSwitch"
+                        android:text="Tablet View" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isTimeLimitHidden"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="6H Fixer Hidden" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_is120Fps"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="120 FPS" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isSmallCrosshair"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="Small Crosshair" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isFastFire"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="Fast Fire" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isLessRecoil"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="Less Recoil" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isInstantHit"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="Instant Hit" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isIpadViewHidden"
+                        style="@style/ViralHiddenSwitch"
+                        android:text="Tablet View Hidden" />
+
+                    <LinearLayout
+                        android:id="@+id/hxc_tpphideunhide"
+                        style="@style/ViralValueRow"
+                        android:visibility="gone">
+
+                        <TextView
+                            style="@style/ViralValueLabel"
+                            android:text="View Range" />
+
+                        <TextView
+                            android:id="@+id/hxc_textIpadViewRange"
+                            style="@style/ViralValueText"
+                            android:text="120" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/hxc_isIpadViewRange"
+                        style="@style/ViralSeek"
+                        android:visibility="gone"
+                        android:min="90"
+                        android:max="130"
+                        android:progress="120" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Page 2: Aim + Bullet Track -->
+            <ScrollView
+                android:id="@+id/hxc_layout2"
+                style="@style/ViralPage"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/ViralPageTitle"
+                        android:text="Aim + Bullet Track" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isLegitTrack"
+                        style="@style/ViralSwitch"
+                        android:text="Bullet Track" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/hxc_isAimbot"
+                        style="@style/ViralSwitch"
+                        android:text="Aimbot" />
+
+                    <LinearLayout
+                        android:id="@+id/hxc_btpercentagehide"
+                        style="@style/ViralValueRow">
+
+                        <TextView
+                            style="@style/ViralValueLabel"
+                            android:text="Hit Chance" />
+
+                        <TextView
+                            android:id="@+id/hxc_txtAimHit"
+                            style="@style/ViralValueText"
+                            android:text="33%" />
+
+                        <TextView
+                            android:id="@+id/hxc_aimHitWarning"
+                            style="@style/ViralWarning"
+                            android:visibility="gone"
+                            android:text="  UNSAFE" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/hxc_aimHitSeekBar"
+                        style="@style/ViralSeek"
+                        android:visibility="gone"
+                        android:min="10"
+                        android:max="100"
+                        android:progress="33" />
+
+                    <LinearLayout
+                        android:id="@+id/hxc_bthideunhide"
+                        style="@style/ViralValueRow">
+
+                        <TextView
+                            style="@style/ViralValueLabel"
+                            android:text="Aim Distance" />
+
+                        <TextView
+                            android:id="@+id/hxc_txtAimDistance"
+                            style="@style/ViralValueText"
+                            android:text="120m" />
+
+                        <TextView
+                            android:id="@+id/hxc_aimDistanceWarning"
+                            style="@style/ViralWarning"
+                            android:text="  UNSAFE" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/hxc_aimDistance"
+                        style="@style/ViralSeek"
+                        android:min="5"
+                        android:max="400"
+                        android:progress="120" />
+
+                    <LinearLayout
+                        android:id="@+id/hxc_hideignorebotknocked"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/hxc_isIgnoreBot"
+                            style="@style/ViralSmallToggle"
+                            android:text="Ignore Bot" />
+
+                        <TextView
+                            android:id="@+id/hxc_isIgnoreKnocked"
+                            style="@style/ViralSmallToggle"
+                            android:text="Ignore Knocked" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/hxc_isSoundEffects"
+                        style="@style/ViralSmallToggleWide"
+                        android:text="Sound Effects" />
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
