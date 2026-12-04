@@ -22,9 +22,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import com.sbox.SboxCore;
-import com.sbox.entity.pm.InstallResult;
-import com.sbox.core.env.BEnvironment;
+import top.niunaijun.blackbox.BlackBoxCore;
+import top.niunaijun.blackbox.entity.pm.InstallResult;
+import top.niunaijun.blackbox.core.env.BEnvironment;
 
 
 @Obfuscate
@@ -105,7 +105,7 @@ public class AppManager extends AppCompatActivity {
                 File destDir1 = new File("/storage/emulated/0/SdCard/Android/obb/", packageName);
                 File destDir2 = null;
                 try {
-                    destDir2 = BEnvironment.getExternalObbDir(packageName);
+                    destDir2 = BEnvironment.getExternalObbDir(packageName, 0);
                 } catch (Throwable ignored) {}
 
                 if (!sourceDir.exists() || !sourceDir.isDirectory()) {
@@ -176,8 +176,8 @@ public class AppManager extends AppCompatActivity {
         PackageInfo packageInfo = ctx.getPackageManager().getPackageInfo(pkg, 0);
         String apkPath = packageInfo.applicationInfo.sourceDir;
         
-        // Use ZCoreCore to install the package
-        InstallResult result = SboxCore.get().installPackageAsUser(apkPath, 0); // Use default user ID 0
+        // Install the package into BlackBox container
+        InstallResult result = BlackBoxCore.get().installPackageAsUser(pkg, 0); // Use default user ID 0
         
         if (!result.success) {
             errorMessage = "Installation failed: " + result.msg;
@@ -205,8 +205,8 @@ public class AppManager extends AppCompatActivity {
     }
 
     public boolean checkObbContainer(String pkg) {
-        File destDir = BEnvironment.getExternalObbDir(pkg);
-        return destDir.exists() && destDir.isDirectory() && destDir.list().length > 0;
+        File destDir = BEnvironment.getExternalObbDir(pkg, 0);
+        return destDir != null && destDir.exists() && destDir.isDirectory() && destDir.list() != null && destDir.list().length > 0;
     }
 
     public void copyObbFolderAsync(final String packageName, final CopyCallback callback) {
@@ -235,7 +235,7 @@ public class AppManager extends AppCompatActivity {
             private boolean copyObbFolder(String packageName) {
                 // Same implementation as above
                 File sourceDir = new File("/storage/emulated/0/Android/obb/", packageName);
-                File destDir = BEnvironment.getExternalObbDir(packageName);
+                File destDir = BEnvironment.getExternalObbDir(packageName, 0);
 
                 if (!sourceDir.exists() || !sourceDir.isDirectory()) {
                     errorMessage = "OBB not found!";

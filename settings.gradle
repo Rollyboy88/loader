@@ -1,4 +1,5 @@
-
 rootProject.name = "A15ZBox"
 include ':app'
-
+include ':Bcore'
+include ':black-reflection'
+include ':compiler'

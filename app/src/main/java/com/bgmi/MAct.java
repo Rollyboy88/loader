@@ -34,9 +34,9 @@ import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.IvParameterSpec;
-import com.sbox.SboxCore;
-import com.sbox.entity.pm.InstallResult;
-import com.sbox.core.env.BEnvironment;
+import top.niunaijun.blackbox.BlackBoxCore;
+import top.niunaijun.blackbox.entity.pm.InstallResult;
+import top.niunaijun.blackbox.core.env.BEnvironment;
 @Obfuscate
 public class MAct extends AppCompatActivity {
     static {
@@ -84,10 +84,10 @@ public class MAct extends AppCompatActivity {
         
         installGame.setOnClickListener(v -> {
             try {
-                if (SboxCore.get() != null) {
-                    boolean isInstalled = SboxCore.get().isInstalled(PKG_BGMI, USER_ID);
+                if (BlackBoxCore.get() != null) {
+                    boolean isInstalled = BlackBoxCore.get().isInstalled(PKG_BGMI, USER_ID);
                     if (!isInstalled) {
-                        InstallResult result = SboxCore.get().installPackageAsUser(PKG_BGMI, USER_ID);
+                        InstallResult result = BlackBoxCore.get().installPackageAsUser(PKG_BGMI, USER_ID);
                         if (result.success) {
                             showAppToast("BGMI installed. Please wait...");
                             updateButtonUI(); 
@@ -95,8 +95,8 @@ public class MAct extends AppCompatActivity {
                             showAppToast("Install failed: " + result.msg);
                         }
                     } else if (!isObbCopied) {
-                        File destCheck = new File("/storage/emulated/0/SdCard/Android/obb/" + PKG_BGMI);
-                        if (destCheck.exists() && destCheck.listFiles() != null && destCheck.listFiles().length > 0) {
+                        File destCheck = BEnvironment.getExternalObbDir(PKG_BGMI, USER_ID);
+                        if (destCheck != null && destCheck.exists() && destCheck.listFiles() != null && destCheck.listFiles().length > 0) {
                             isObbCopied = true;
                             launchGame();
                         } else {
@@ -146,8 +146,8 @@ public class MAct extends AppCompatActivity {
             if (installGame == null || uninstallGame == null) return;
             boolean isInstalled = false;
             try {
-                if (SboxCore.get() != null) {
-                    isInstalled = SboxCore.get().isInstalled(PKG_BGMI, USER_ID);
+                if (BlackBoxCore.get() != null) {
+                    isInstalled = BlackBoxCore.get().isInstalled(PKG_BGMI, USER_ID);
                 }
             } catch (Throwable e) {
                 e.printStackTrace();
@@ -211,10 +211,10 @@ public class MAct extends AppCompatActivity {
                     destSdCardDir.mkdirs();
                 }
 
-                // Secondary destination: Sbox virtual container obb dir
+                // Secondary destination: BlackBox virtual container obb dir
                 File destSboxDir = null;
                 try {
-                    destSboxDir = com.sbox.core.env.BEnvironment.getExternalObbDir(PKG_BGMI);
+                    destSboxDir = BEnvironment.getExternalObbDir(PKG_BGMI, USER_ID);
                     if (destSboxDir != null && !destSboxDir.exists()) {
                         destSboxDir.mkdirs();
                     }
@@ -301,7 +301,7 @@ public class MAct extends AppCompatActivity {
     /** Launch BGMI */
     private void launchGame() {
         try {
-            SboxCore.get().launchApk(PKG_BGMI, USER_ID);
+            BlackBoxCore.get().launchApk(PKG_BGMI, USER_ID);
             showAppToast("Launching BGMI...");
         } catch (Exception e) {
             showAppToast("Launch failed: " + e.getMessage());
@@ -309,10 +309,10 @@ public class MAct extends AppCompatActivity {
     }
     /** Install or launch app */
     private void handleAppInstall(String pkg, String name) {
-        if (SboxCore.get().isInstalled(pkg, USER_ID)) {
-            SboxCore.get().launchApk(pkg, USER_ID);
+        if (BlackBoxCore.get().isInstalled(pkg, USER_ID)) {
+            BlackBoxCore.get().launchApk(pkg, USER_ID);
         } else {
-            InstallResult result = SboxCore.get().installPackageAsUser(pkg, USER_ID);
+            InstallResult result = BlackBoxCore.get().installPackageAsUser(pkg, USER_ID);
             if (result.success) {
                 showAppToast(name + " installed!");
             } else {

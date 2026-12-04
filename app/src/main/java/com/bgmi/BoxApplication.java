@@ -4,20 +4,23 @@ import android.app.Application;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.content.pm.PackageInfo;
 import android.util.Log;
 
-import com.sbox.SboxCore;
-import com.sbox.app.configuration.AppLifecycleCallback;
-import com.sbox.app.configuration.ClientConfiguration;
-import com.sbox.core.system.api.BoxActivate;
+import com.bgmi.utils.Prefs;
+
 import java.io.File;
-import com.bgmi.utils.Prefs;  // Changed import
+
+import top.niunaijun.blackbox.BlackBoxCore;
+import top.niunaijun.blackbox.app.configuration.AppLifecycleCallback;
+import top.niunaijun.blackbox.app.configuration.ClientConfiguration;
+import top.niunaijun.blackbox.core.NativeCore;
+
 public class BoxApplication extends Application {
 
-static {
-        System.loadLibrary("PRIVATE_SRC_FILES"); 
+    static {
+        System.loadLibrary("PRIVATE_SRC_FILES");
     }
+
     public static native String getSdkKey();
     private static final String TAG = "BoxApplication";
 
@@ -25,22 +28,30 @@ static {
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
         Log.d(TAG, "BoxApplication attachBaseContext started");
-        Prefs prefs = new Prefs(base);  // Changed from FPrefs.with(base) to new Prefs(base)
+        new Prefs(base);
+
         try {
-            Log.d(TAG, "Initializing SboxCore...");
-            SboxCore.get().doAttachBaseContext(base, new ClientConfiguration() {
+            BlackBoxCore.get().closeCodeInit();
+        } catch (Throwable t) {
+            Log.w(TAG, "closeCodeInit error", t);
+        }
+
+        try {
+            BlackBoxCore.get().onBeforeMainApplicationAttach(this, base);
+        } catch (Throwable t) {
+            Log.w(TAG, "onBeforeMainApplicationAttach error", t);
+        }
+
+        try {
+            Log.d(TAG, "Initializing BlackBoxCore...");
+            BlackBoxCore.get().doAttachBaseContext(base, new ClientConfiguration() {
                 @Override
                 public String getHostPackageName() {
                     return base.getPackageName();
                 }
 
-               @Override
+                @Override
                 public boolean isHideRoot() {
-                    return true;
-                }
-
-               @Override
-                public boolean isHideXposed() {
                     return true;
                 }
 
@@ -49,30 +60,54 @@ static {
                     return false;
                 }
 
-               @Override
-                public boolean requestInstallPackage(File file){
-                    PackageInfo packageInfo = base.getPackageManager().getPackageArchiveInfo(file.getAbsolutePath(),0);
+                @Override
+                public boolean requestInstallPackage(File file, int userId) {
                     return false;
                 }
+
+                @Override
+                public String getLogSenderChatId() {
+                    return null;
+                }
             });
-            Log.d(TAG, "SboxCore initialization completed");
-            checkAppName(base); // Verify the app's name hasn't been tampered
+            Log.d(TAG, "BlackBoxCore initialization completed");
+            checkAppName(base);
             Log.d(TAG, "App name check completed");
         } catch (Exception e) {
             Log.e(TAG, "Error in attachBaseContext", e);
-            e.printStackTrace();
+        }
+
+        try {
+            BlackBoxCore.get().onAfterMainApplicationAttach(this, base);
+        } catch (Throwable t) {
+            Log.w(TAG, "onAfterMainApplicationAttach error", t);
         }
     }
 
     @Override
     public void onCreate() {
         super.onCreate();
-        SboxCore.get().doCreate();
-        BoxActivate.activateBox(getSdkKey());
-        SboxCore.get().addAppLifecycleCallback(new AppLifecycleCallback() {
+        BlackBoxCore.get().doCreate();
+        BlackBoxCore.get().addAppLifecycleCallback(new AppLifecycleCallback() {
             @Override
             public void beforeCreateApplication(String packageName, String processName, Context context, int userId) {
-                // Handle before application creation
+                try {
+                    if (packageName != null) {
+                        NativeCore.cacheRealUid(packageName);
+                    }
+                    if ("com.pubg.imobile".equals(packageName)) {
+                        File hostFilesDir = BlackBoxCore.getContext().getFilesDir();
+                        File libFile = new File(hostFilesDir, "loader/libbgmi.so");
+                        if (libFile.exists()) {
+                            System.load(libFile.getAbsolutePath());
+                            Log.d(TAG, "Loaded libbgmi.so from " + libFile.getAbsolutePath());
+                        } else {
+                            Log.w(TAG, "libbgmi.so not found at " + libFile.getAbsolutePath());
+                        }
+                    }
+                } catch (Throwable t) {
+                    Log.e(TAG, "Error in beforeCreateApplication", t);
+                }
             }
 
             @Override

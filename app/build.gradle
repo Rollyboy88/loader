@@ -18,7 +18,7 @@ Scrambler scrambler = new Scrambler()
 android {
     namespace 'com.bgmi'
     compileSdk 34
-    ndkVersion "25.2.9519653"
+    ndkVersion "27.0.12077973"
     
     signingConfigs {
         debug {
@@ -41,10 +41,10 @@ android {
 
     defaultConfig {
         applicationId "com.bgmi"
-        minSdk 21
+        minSdk 24
         //noinspection OldTargetApi,EditedTargetSdkVersion,ExpiredTargetSdkVersion
         targetSdk 28
-        versionCode 2
+        versionCode 3
         versionName "4.7.0"
 
         vectorDrawables {
@@ -77,8 +77,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     lsparanoid {
         seed = 1919810
@@ -100,16 +100,15 @@ android {
 }
 
 dependencies {
-    implementation fileTree(dir: "libs", includes: ["*aar"])
+    implementation project(':Bcore')
+    implementation project(':black-reflection')
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'net.lingala.zip4j:zip4j:2.9.0'
     implementation "com.airbnb.android:lottie:6.0.0"
     implementation 'com.github.tiann:FreeReflection:3.2.2'
-    implementation "com.github.CodingGay.BlackReflection:core:1.1.4"
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.squareup.okio:okio:3.9.0'
-    annotationProcessor "com.github.CodingGay.BlackReflection:compiler:1.1.4"
 }
 

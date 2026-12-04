@@ -14,6 +14,12 @@ app/build/
 app/src/main/obj/
 app/src/main/jniLibs/
 app/src/main/libs/
+Bcore/.cxx/
+Bcore/build/
+Bcore/src/main/obj/
+Bcore/src/main/libs/
+black-reflection/build/
+compiler/build/
 dist/
 *.apk
 *.ap_
