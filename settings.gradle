@@ -1,4 +1,4 @@
-rootProject.name = "A15ZBox"
+rootProject.name = "Codexmaster"
 include ':app'
 include ':Bcore'
 include ':black-reflection'

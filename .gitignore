@@ -1,6 +1,7 @@
 *.iml
 .gradle/
 .androidide/
+.acside/
 /local.properties
 local.properties
 /.idea/

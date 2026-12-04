@@ -1,23 +1,18 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// Top-level build file
 buildscript {
     repositories {
         mavenLocal()
         mavenCentral()
         google()
-        maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+        maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
         maven { url 'https://jitpack.io' }
     }
 
     dependencies {
         classpath "com.android.tools.build:gradle:8.2.1"
         classpath 'org.lsposed.lsparanoid:gradle-plugin:0.5.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22"
     }
-}
-
-ext {
-    compileSdkVersion = 34
-    targetSdkVersion = 28
-    minSdk = 24
 }
 
 allprojects {
@@ -25,11 +20,25 @@ allprojects {
         mavenLocal()
         mavenCentral()
         google()
-        maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+        maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
         maven { url 'https://jitpack.io' }
     }
 }
 
-task clean(type: Delete) {
+tasks.register("clean", Delete) {
     delete rootProject.buildDir
+}
+
+ext {
+    minSdk = 24
+    ndkVersion = '27.0.12077973'
+    compileSdk = 34
+    compileSdkVersion = 34
+    buildTools = '34.0.0'
+    targetSdk = 28
+    targetSdkVersion = 28
+    versionName = '4.7.0'
+    versionCode = 1
+    group = 'com.elite.reflection'
+    version = '1.0.0'
 }

@@ -1,207 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#000000">
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:overScrollMode="never">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="32dp">
-
-            <!-- Top Header -->
-            <TextView
-                android:id="@+id/mainHeader"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="32dp"
-                android:layout_marginBottom="12dp"
-                android:fontFamily="sans-serif-black"
-                android:letterSpacing="0.05"
-                android:text="Codexmaster"
-                android:textColor="#FFFFFF"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-
-            <!-- Main Game Card (Image 2 Match) -->
-            <LinearLayout
-                android:id="@+id/gameCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_ztrax_card"
-                android:elevation="6dp"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <!-- Game Info Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:orientation="horizontal">
-
-                    <!-- BGMI Icon -->
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:layout_marginEnd="14dp"
-                        app:cardBackgroundColor="#000000"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="0dp">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="BGMI Icon"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/india" />
-
-                    </androidx.cardview.widget.CardView>
-
-                    <!-- Title, Package, Status -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-bold"
-                            android:text="Battlegrounds India"
-                            android:textColor="#FFFFFF"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="com.pubg.imobile"
-                            android:textColor="#8E8E93"
-                            android:textSize="12sp" />
-
-                        <!-- Status row -->
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_marginEnd="4dp"
-                                android:contentDescription="Ready Check"
-                                android:src="@drawable/ic_check_circle_gold" />
-
-                            <TextView
-                                android:id="@+id/statusText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:singleLine="true"
-                                android:text="Ready to launch"
-                                android:textColor="#E0E0E0"
-                                android:textSize="12sp" />
-
-                        </LinearLayout>
-
-                        <!-- Game Version on Single Line -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:singleLine="true"
-                            android:maxLines="1"
-                            android:text="v4.7.0"
-                            android:textColor="#77777D"
-                            android:textSize="11sp" />
-
-                    </LinearLayout>
-
-                    <!-- Top-Right Badge -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_ztrax_badge_bgmi"
-                        android:fontFamily="sans-serif-bold"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp"
-                        android:text="BGMI"
-                        android:textColor="#00E676"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <!-- Action Buttons Row (Launch / Copied) -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <!-- Launch Button -->
-                    <Button
-                        android:id="@+id/installGame"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_ztrax_btn_launch"
-                        android:drawableStart="@drawable/ic_play_gold"
-                        android:drawablePadding="6dp"
-                        android:fontFamily="sans-serif-bold"
-                        android:letterSpacing="0.08"
-                        android:paddingHorizontal="14dp"
-                        android:text="LAUNCH"
-                        android:textColor="#F5C518"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        app:backgroundTint="@null" />
-
-                    <!-- Copied / Copy Button -->
-                    <Button
-                        android:id="@+id/uninstallGame"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_ztrax_btn_copied"
-                        android:drawableStart="@drawable/ic_copy_green"
-                        android:drawablePadding="6dp"
-                        android:fontFamily="sans-serif-bold"
-                        android:letterSpacing="0.08"
-                        android:paddingHorizontal="14dp"
-                        android:text="COPIED"
-                        android:textColor="#00E676"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        app:backgroundTint="@null" />
-
-                </LinearLayout>
-
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_premium_navy" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Codexmaster" android:textColor="#FFFFFF" android:textSize="25sp" android:fontFamily="sans-serif-black" android:letterSpacing="0.08" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOADER" android:textColor="#7D8CFF" android:textSize="11sp" android:letterSpacing="0.3" />
             </LinearLayout>
-
-
-
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_nexora_icon" android:padding="10dp" android:text="● ONLINE" android:textColor="#00FF85" android:textSize="11sp" />
+            <ImageButton android:id="@+id/btnSettings" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginStart="8dp" android:background="@drawable/bg_nexora_icon" android:src="@drawable/ic_sun" android:tint="#BFD1F0" android:contentDescription="Settings" />
+            <View android:id="@+id/btnMenu" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
         </LinearLayout>
-
-    </ScrollView>
-
-</RelativeLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_nexora_card" android:padding="12dp">
+            <ImageView android:id="@+id/selectedGameIcon" android:layout_width="94dp" android:layout_height="94dp" android:contentDescription="BGMI" android:scaleType="centerCrop" android:src="@drawable/main_bgmi" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                <TextView android:id="@+id/selectedGameTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BGMI" android:textColor="#FFFFFF" android:textSize="25sp" android:fontFamily="sans-serif-black" />
+                <TextView android:id="@+id/selectedGameDescription" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="GAME READY  •  ONLINE" android:textColor="#00FF85" android:textSize="14sp" android:fontFamily="sans-serif-bold" />
+                <TextView android:id="@+id/selectedGameVersion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_nexora_icon" android:paddingHorizontal="10dp" android:paddingVertical="5dp" android:text="v4.7.0" android:textColor="#9CC7FF" android:textSize="12sp" />
+                <View android:id="@+id/changeVersion" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnStartGame" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_nexora_start_premium" android:text="▶  START GAME" android:letterSpacing="0.04" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:fontFamily="sans-serif-black" />
+            <Button android:id="@+id/btnStopGame" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/bg_nexora_stop_premium" android:text="■  STOP GAME" android:letterSpacing="0.04" android:textColor="#8B0000" android:textSize="13sp" android:textStyle="bold" android:fontFamily="sans-serif-black" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/launchModeRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:orientation="horizontal">
+                <Button android:id="@+id/btnAuto" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_mode_selected" android:text="AUTO" android:textColor="#FFFFFF" android:textStyle="bold" />
+                <Button android:id="@+id/btnAutoMenu" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/bg_mode_unselected" android:text="MOD MENU" android:textColor="#80DFFF" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:id="@+id/txtSelectedMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:gravity="center" android:text="Auto Selected" android:textColor="#18C8FF" android:textSize="12sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="12dp" android:gravity="center_vertical" android:background="@drawable/bg_nexora_card" android:paddingHorizontal="14dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="HIDE ESP" android:textColor="#FFFFFF" android:textSize="16sp" android:fontFamily="sans-serif-bold" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchHideEsp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:showText="true" android:textOn="ON" android:textOff="OFF" android:textColor="#FFFFFF" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:background="@drawable/bg_key_timing_premium" android:padding="18dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KEY ACTIVE  •  REMAINING TIME" android:textColor="#00FF85" android:textSize="14sp" android:fontFamily="sans-serif-bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="TIME LEFT" android:textColor="#7D9BC5" android:textSize="11sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="COUNTDOWN" android:textColor="#7D9BC5" android:textSize="11sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="MIN" android:textColor="#7D9BC5" android:textSize="11sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="SEC" android:textColor="#7D9BC5" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:id="@+id/txtDay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00" android:textColor="#FFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-black" />
+                <TextView android:id="@+id/txtHour" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00" android:textColor="#FFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-black" />
+                <TextView android:id="@+id/txtMin" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00" android:textColor="#FFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-black" />
+                <TextView android:id="@+id/txtSec" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00" android:textColor="#FFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-black" />
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerview" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
+        <View android:id="@+id/btnClearLogin" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
+        <ImageView android:id="@+id/espIcon" android:layout_width="1dp" android:layout_height="1dp" android:alpha="0" />
+    </LinearLayout>
+</ScrollView>

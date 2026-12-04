@@ -30,7 +30,7 @@ jobs:
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/Codexmaster-Loader.apk
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/Codexmaster-Loader.apk
-          unzip -l dist/Codexmaster-Loader.apk | grep 'lib/arm64-v8a/libPRIVATE_SRC_FILES.so'
+          unzip -l dist/Codexmaster-Loader.apk | grep 'lib/arm64-v8a/libNexoraLoader.so'
           unzip -l dist/Codexmaster-Loader.apk | grep 'lib/arm64-v8a/libblackbox.so'
       - uses: actions/upload-artifact@v4
         with:
