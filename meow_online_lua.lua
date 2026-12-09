@@ -12,23 +12,14 @@
 -- Key expiry, account name and Telegram branding come from the signed server reply.
 -- ============================================================================
 local MeowClientConfig = {
-    -- Kuro panel endpoint: POST yahin login hota hai (GET par contact page khulta hai)
+    -- Sirf ye link dalna hai. POST yahin login hota hai (GET par contact page khulta hai).
     ConnectionURL = "https://raj.lvgames.shop/connect",
     Version = "1.0.0",
     Edition = "paid",
     Delivery = "local",
     Rebrand = "CODEXMASTER",
-
-    -- Panel game name: key jis game ke naam se banayi thi (Connect.php ka game field)
-    Game = "PUBG",
-    GameAlternates = { "BGMI" },
-
-    -- Kuro panel static secret (Connect.php me staticWords) - token verify ke liye
-    StaticWords = "Vm8Lk7Uj2JmsjCPVPVjrLa7zgfx3uz9E",
-
     DisplayName = "CODEXMASTER VIP",
     Telegram = "@CODEXMASTER",
-
     AutoLogin = false,
 
     DownloadedRelease = _G.MeowAppDownloader and _G.MeowAppDownloader.Manifest,
@@ -36,6 +27,9 @@ local MeowClientConfig = {
 
 -- CODEXMASTER: panel link opened by the BUY KEY button
 CODEX_PANEL_URL = "https://raj.lvgames.shop/connect"
+
+-- Internal panel constants (panel me abhi sirf PUBG game hai, user ko chhedne ki zaroorat nahi)
+local CodexPanelGames = { "PUBG", "BGMI" }
 
 local MeowPack = {
     Id = MeowClientConfig.ConnectionURL:match("[?&]id=([a-f0-9]+)") or "codexmaster",
@@ -442,16 +436,15 @@ local embeddedLogin = (function()
             packId = MeowPack.Id,
             edition = MeowPack.Edition,
             delivery = MeowPack.Delivery,
-            game = MeowClientConfig.Game,
-            games = { MeowClientConfig.Game },
-            secret = MeowClientConfig.StaticWords,
+            game = CodexPanelGames[1],
+            games = {},
             displayName = MeowClientConfig.DisplayName,
             telegram = MeowClientConfig.Telegram,
             channelUrl = CODEX_PANEL_URL,
             recheckSeconds = 300,
         }
-        for _, altGame in ipairs(MeowClientConfig.GameAlternates or {}) do
-            MasterLicenseConfig.games[#MasterLicenseConfig.games + 1] = altGame
+        for _, panelGame in ipairs(CodexPanelGames) do
+            MasterLicenseConfig.games[#MasterLicenseConfig.games + 1] = panelGame
         end
         local UniversalCrypto = (function()
             local M = {}
@@ -1263,11 +1256,14 @@ local embeddedLogin = (function()
                     local ok, ready = pcall(deps.brandingReady)
                     return ok and ready == true
                 end
-                local function parseDate(text)
-                    if type(text) ~= "string" then
+                local function parseDate(value)
+                    if type(value) == "table" then
+                        value = value.date
+                    end
+                    if type(value) ~= "string" then
                         return nil
                     end
-                    local y, mo, d, h, mi, s = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)[ T](%d%d):(%d%d):(%d%d)")
+                    local y, mo, d, h, mi, s = value:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)[ T](%d%d):(%d%d):(%d%d)")
                     if not y then
                         return nil
                     end
@@ -1413,17 +1409,16 @@ local embeddedLogin = (function()
                                 revoke("Incomplete server response. Try again.", "error")
                                 return
                             end
-                            local plain = gameName
-                                .. "-"
-                                .. key
-                                .. "-"
-                                .. device
-                                .. "-"
-                                .. tostring(cfg.secret or "")
-                            if
-                                not P.constant_time_equal(data.token:lower(), P.md5(plain))
-                                or (type(data.real) == "string" and data.real ~= plain)
-                            then
+                            local prefix = gameName .. "-" .. key .. "-" .. device .. "-"
+                            local real = type(data.real) == "string" and data.real or ""
+                            local token = data.token:lower()
+                            local validToken = #real > #prefix
+                                and real:sub(1, #prefix) == prefix
+                                and P.constant_time_equal(token, P.md5(real))
+                            if validToken and type(cfg.secret) == "string" and cfg.secret ~= "" then
+                                validToken = real == prefix .. cfg.secret
+                            end
+                            if not validToken then
                                 revoke("Server token verification failed.", "denied", "INVALID_TOKEN")
                                 return
                             end
@@ -1431,7 +1426,9 @@ local embeddedLogin = (function()
                             allowed = true
                             activeGame = gameName
                             lastKey, lastDevice, lastWorld = key, device, world
-                            expiresAt = parseDate(data.EXP) or parseDate(data.exdate)
+                            expiresAt = parseDate(data.expired_date)
+                                or parseDate(data.EXP)
+                                or parseDate(data.exdate)
                             recheckAt = now + recheckSeconds
                             applyBranding(data, false)
                             if not startPayload() then
@@ -1529,7 +1526,10 @@ local embeddedLogin = (function()
                             return
                         end
                         if (result.status == true or result.status == 1) and type(result.data) == "table" then
-                            expiresAt = parseDate(result.data.EXP) or parseDate(result.data.exdate) or expiresAt
+                            expiresAt = parseDate(result.data.expired_date)
+                                or parseDate(result.data.EXP)
+                                or parseDate(result.data.exdate)
+                                or expiresAt
                             applyBranding(result.data, true)
                             return
                         end
