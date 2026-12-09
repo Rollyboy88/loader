@@ -1389,7 +1389,7 @@ local embeddedLogin = (function()
                                 revoke("Invalid server response. Try again.", "error")
                                 return
                             end
-                            if result.status ~= true then
+                            if not (result.status == true or result.status == 1) then
                                 local reason = type(result.reason) == "string" and result.reason:lower() or ""
                                 if reason:find("not registered", 1, true) and gameIndex < #games then
                                     gameIndex = gameIndex + 1
@@ -1528,12 +1528,12 @@ local embeddedLogin = (function()
                         if not decoded or type(result) ~= "table" then
                             return
                         end
-                        if result.status == true and type(result.data) == "table" then
+                        if (result.status == true or result.status == 1) and type(result.data) == "table" then
                             expiresAt = parseDate(result.data.EXP) or parseDate(result.data.exdate) or expiresAt
                             applyBranding(result.data, true)
                             return
                         end
-                        if result.status ~= true then
+                        if not (result.status == true or result.status == 1) then
                             local reason = type(result.reason) == "string" and result.reason:lower() or ""
                             if
                                 reason:find("expired", 1, true)
