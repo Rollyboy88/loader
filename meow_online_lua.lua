@@ -25,8 +25,8 @@ local MeowClientConfig = {
     DownloadedRelease = _G.MeowAppDownloader and _G.MeowAppDownloader.Manifest,
 }
 
--- CODEXMASTER: panel link opened by the BUY KEY button
-CODEX_PANEL_URL = "https://raj.lvgames.shop/connect"
+-- CODEXMASTER: yahi link login aur BUY KEY dono ke liye use hota hai
+CODEX_PANEL_URL = MeowClientConfig.ConnectionURL
 
 -- Internal panel constants (panel me abhi sirf PUBG game hai, user ko chhedne ki zaroorat nahi)
 local CodexPanelGames = { "PUBG", "BGMI" }
